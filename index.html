@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080B12" />
+  <title>Mega Filmes HD - Filmes e Séries Online</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#" class="brand" id="btnHome">
+        <span class="brand-badge">▶</span>
+        <span class="brand-text">MEGA <strong>FILMES HD</strong></span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-filter="all">Início</button>
+        <button class="nav-btn" data-filter="filme">Filmes</button>
+        <button class="nav-btn" data-filter="serie">Séries</button>
+        <button class="nav-btn" data-filter="anime">Animes</button>
+        <button class="nav-btn" data-filter="favoritos">Minha Lista</button>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar filmes, séries, gêneros..." autocomplete="off" />
+        <button id="clearSearch" title="Limpar">✕</button>
+      </div>
+      <button class="sync-btn" id="syncBtn" title="Sincronizar catálogo com megafilmeshd1.com">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncLabel">Ao Vivo</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Destaque -->
+    <section class="hero" id="heroSection">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-tags">
+          <span class="tag-hd">FULL HD 1080p</span>
+          <span class="tag-dub">DUBLADO / LEGENDADO</span>
+          <span class="tag-rating" id="heroRating">★ 8.9</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">Carregando catálogo...</h1>
+        <p class="hero-meta" id="heroMeta">2026 • Ação, Ficção Científica • 2h 18m</p>
+        <p class="hero-desc" id="heroDesc">Conectando à biblioteca sincronizada do Mega Filmes HD...</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroPlayBtn">▶ Assistir Agora</button>
+          <button class="btn-secondary" id="heroTrailerBtn">🎬 Trailer</button>
+          <button class="btn-icon" id="heroFavBtn" title="Adicionar à Minha Lista">+ Lista</button>
+        </div>
+      </div>
+      <div class="hero-indicators" id="heroIndicators"></div>
+    </section>
+
+    <!-- Plataformas de Streaming -->
+    <section class="platforms-bar">
+      <button class="platform-chip active" data-platform="all">Todos</button>
+      <button class="platform-chip" data-platform="Netflix">Netflix</button>
+      <button class="platform-chip" data-platform="Prime Video">Prime Video</button>
+      <button class="platform-chip" data-platform="Disney+">Disney+</button>
+      <button class="platform-chip" data-platform="Max">Max</button>
+      <button class="platform-chip" data-platform="Apple TV+">Apple TV+</button>
+      <button class="platform-chip" data-platform="Crunchyroll">Crunchyroll</button>
+    </section>
+
+    <!-- Categorias Rápidas -->
+    <section class="genres-bar" id="genresBar"></section>
+
+    <!-- Grade / Trilhos de Conteúdo -->
+    <section class="catalog-container" id="catalogContainer"></section>
+  </main>
+
+  <!-- Modal Player -->
+  <div class="modal-overlay" id="playerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Título</h2>
+          <p id="modalSubtitle">2026 • HD Dublado</p>
+        </div>
+        <button class="close-modal" id="closeModal">✕</button>
+      </div>
+      <div class="player-frame-wrap" id="playerFrameWrap"></div>
+      <div class="modal-controls">
+        <div class="source-tabs">
+          <button class="source-tab active" data-mode="trailer">Trailer Oficial</button>
+          <button class="source-tab" data-mode="external">Abrir no MegaFilmesHD1</button>
+        </div>
+        <button class="btn-secondary" id="modalFavBtn">+ Minha Lista</button>
+      </div>
+      <p class="modal-synopsis" id="modalSynopsis"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Mega Filmes HD • Biblioteca sincronizada com <strong>megafilmeshd1.com</strong></p>
+    <p class="footer-sub" id="syncStatusText">Sincronização automática ativa</p>
+  </footer>
+
+  <script src="js/catalog-data.js"></script>
+  <script src="js/sync-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
